@@ -9,7 +9,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Maria Bovtun", "jobTitle": ["UX/UI designer", "UX/UI-дизайнер"], "email": "mariiabovtun@gmail.com", "knowsLanguage": ["en", "ru"], "sameAs": ["https://www.behance.net/mariapavelets", "https://t.me/wowblackma"], "alternateName": ["Mariia Bovtun", "Мария Бовтун"], "url": "https://mariiabovtun.design/", "description": "UX/UI designer of dashboards and apps for restaurant and business owners.", "knowsAbout": ["UX/UI design", "BI dashboards", "restaurant operations dashboards", "CRM interfaces", "design systems"]}</script>
 <link rel="stylesheet" href="/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f1eeea;--dim:#a19c96;--line:#2b2927;--hot:#c9ced2;--spot:#62d98a;--on:#0a0a0a;--dock:98px;--pad:max(4vw,20px);--mono:"Martian Mono",ui-monospace,monospace;--text:Geologica,"Segoe UI",sans-serif;--thin:"Roboto Flex",Geologica,sans-serif;--soft:cubic-bezier(.3,0,.1,1)}
+:root{--h:100svh;--spare:0px;color-scheme:dark;--bg:#0a0a0a;--ink:#f1eeea;--dim:#a19c96;--line:#2b2927;--hot:#c9ced2;--spot:#62d98a;--on:#0a0a0a;--dock:98px;--pad:max(4vw,20px);--mono:"Martian Mono",ui-monospace,monospace;--text:Geologica,"Segoe UI",sans-serif;--thin:"Roboto Flex",Geologica,sans-serif;--soft:cubic-bezier(.3,0,.1,1)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;padding-top:var(--dock);background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--text);overflow-x:clip}
 h1,h2,h3,p{margin:0;font-weight:inherit}h2{font:300 clamp(21px,1.9vw,29px)/1.32 var(--thin);font-stretch:151%;text-wrap:balance}
@@ -17,12 +17,12 @@ a{color:inherit;text-underline-offset:6px;text-decoration-thickness:1px}a:hover{
 button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:start}
 :focus-visible{outline:1px solid var(--hot);outline-offset:4px}[tabindex="-1"]:focus{outline:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}main{position:relative;z-index:1}
-.room{position:relative;min-height:calc(100svh - var(--dock));display:none}
+.room{position:relative;min-height:calc(var(--h) - var(--dock));display:none}
 body[data-room=sleep] #sleep,body[data-room=cases] #cases{display:block}
 body[data-room=me] #me,body[data-room=you] #you{display:grid}
 
 /* the lamp is always on; rooms change softly in front of it */
-#lava{position:fixed;inset:var(--dock) 0 auto;width:100%;height:calc(100vh - var(--dock));height:calc(100lvh - var(--dock));display:block}
+#lava{position:fixed;inset:var(--dock) 0 auto;width:100%;height:calc(var(--h) + var(--spare) - var(--dock));display:block}
 main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 #lava{z-index:0;background:#0a0a0a;touch-action:pan-y}
 #sleep{pointer-events:none}
@@ -52,10 +52,10 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 .awake #shout{visibility:visible}
 
 /* cases: letters stay, screens scroll. Every story and frame is a window onto its own fixed text */
-#reel{position:relative}#reel::before{content:"";position:fixed;inset:var(--dock) auto 0 0;width:46%;background:linear-gradient(90deg,#0a0a0a 66%,#0a0a0a00)}#step{height:calc(100svh - var(--dock));width:0}
+#reel{position:relative}#reel::before{content:"";position:fixed;inset:var(--dock) auto 0 0;width:46%;background:linear-gradient(90deg,#0a0a0a 66%,#0a0a0a00)}#step{height:calc(var(--h) - var(--dock));width:0}
 .stay{position:fixed;left:var(--pad);width:calc(36vw - var(--pad) - 32px);z-index:3;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
 .stay.on{opacity:1;visibility:visible;transition-duration:.5s}
-.name{bottom:calc((100svh - var(--dock))*.55)}.name h3{font:var(--nf);line-height:1.1;letter-spacing:var(--ls,0)}.line p{font:var(--tf)}
+.name{bottom:calc((var(--h) - var(--dock))*.55)}.name h3{font:var(--nf);line-height:1.1;letter-spacing:var(--ls,0)}.line p{font:var(--tf)}
 .story[data-n="937"]{--nf:400 clamp(34px,3.5vw,52px) Michroma,sans-serif;--ls:.1em;--tf:300 23px/1.35 Handjet,monospace}
 .story[data-n=Mastre]{--nf:200 clamp(58px,6.4vw,96px) "Alumni Sans",sans-serif;--tf:200 28px/1.2 "Alumni Sans",sans-serif}
 .story[data-n=Analytix]{--nf:300 clamp(30px,3.1vw,46px) "JetBrains Mono",monospace;--ls:-.05em;--tf:300 15px/1.7 "JetBrains Mono",monospace}
@@ -66,14 +66,14 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 #idx a{text-shadow:0 0 5px #0a0a0a,0 0 5px #0a0a0a,0 0 8px #0a0a0a}
 .story[data-n="937"] .line p{color:#4dff88;text-shadow:0 0 14px #2bff7180;text-transform:uppercase}
 .typed u{text-decoration:none;visibility:hidden}.typed.go::after{content:none}.typed s{text-decoration:none;border-inline-end:.55em solid currentColor;margin-inline-end:-.55em}.story[data-n=Sjaj] .typed s{border-width:2px;margin-inline-end:-2px}
-.line{top:calc(var(--dock) + (100svh - var(--dock))*.45 + 18px);display:grid;gap:10px;justify-items:start}.line p{text-wrap:pretty;max-width:27em}
+.line{top:calc(var(--dock) + (var(--h) - var(--dock))*.45 + 18px);display:grid;gap:10px;justify-items:start}.line p{text-wrap:pretty;max-width:27em}
 .kind{font-size:14px;color:var(--dim);margin-top:8px!important}
 .line a{min-height:44px;display:flex;align-items:center;color:color-mix(in oklab,var(--hue) 72%,#fff)}
 .shot{position:fixed;inset:var(--dock) 0 0 36%;display:grid;grid-template:100%/100%;place-items:center;visibility:hidden;z-index:1;overflow:hidden}.shot.on{visibility:visible}
-.shot{position:absolute;top:calc(var(--k)*(100svh - var(--dock)));bottom:auto;height:calc(100svh - var(--dock))}
+.shot{position:absolute;top:calc(var(--k)*(var(--h) - var(--dock)));bottom:auto;height:calc(var(--h) - var(--dock))}
 .photo .shot{padding-block:5vh}.photo .pic_{position:relative;inset:auto;height:100%;width:100%}
 #old{position:fixed;inset:var(--dock) 0 0 36%;width:64%;height:calc(100% - var(--dock));z-index:2;pointer-events:none;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(90deg,#0000,#000 24%);mask-image:linear-gradient(90deg,#0000,#000 24%)}#old.on{opacity:1}
-.photo .pic_{-webkit-mask-image:linear-gradient(90deg,#0000,#000 24%);mask-image:linear-gradient(90deg,#0000,#000 24%)}
+.photo .pic_::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0a,#0a0a0a00 24%)}
 .story[data-n=Sjaj] .shot img{animation:weave .9s steps(1) infinite;scale:1.02}
 @keyframes weave{0%{translate:0 0}14%{translate:1px -1px}30%{translate:-1px 0}44%{translate:0 2px}58%{translate:1px 1px}72%{translate:-1px -1px}86%{translate:0 1px}}
 .name h3 img{display:block;width:clamp(150px,15vw,232px);height:auto;margin-bottom:6px}
@@ -117,13 +117,13 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 @media(max-width:820px){
  :root{--dock:124px}
  #con{grid-template-columns:minmax(0,1fr);padding-block:8px 2px}#log{font-size:13px}#log.said{font-size:min(13px,2.95vw);letter-spacing:-.06em}#ask{min-height:38px}#hints{justify-content:space-between}
- .stay{width:calc(100vw - 2*var(--pad))}.name{bottom:auto;top:calc(var(--dock) + 12px)}.name h3{font-size:32px}.story[data-n=EVA] h3{font-size:42px}.story[data-n=Mastre] h3{font-size:54px;line-height:.9}.story .line p{font-size:16px}.story[data-n="937"] .line p{font-size:22px;line-height:1.2}.story[data-n=Mastre] .line p{font-size:25px;line-height:1.15}.story[data-n=Trpeza] .line p{font-size:19px}.story[data-n=Analytix] .line p{font-size:14px}.kind{margin-top:2px!important}
- .line{top:auto;bottom:54px;height:122px;gap:2px;align-content:start}.line p{line-height:1.4}
- .shot,#old{inset:calc(var(--dock) + 92px) 0 188px}#old{width:100%;height:calc(100% - var(--dock) - 280px);-webkit-mask-image:none;mask-image:none}.photo .pic_{-webkit-mask-image:none;mask-image:none}.name h3 img{width:auto;height:58px;margin:0}.shot img,.shot video{max-width:92%;max-height:94%}.pair .shot img{max-width:none;max-height:100%;border-radius:20px}.pair .shot img:not(.lead){display:none}
+ .stay{width:calc(100vw - 2*var(--pad))}.name{bottom:auto;top:calc(var(--dock) + 12px)}.name h3{font-size:32px}.story[data-n=EVA] h3{font-size:42px}.story[data-n=Mastre] h3{font-size:54px;line-height:.9}.story .line p{font-size:16px}.line p{text-wrap:wrap}.story[data-n="937"] .line p{font-size:21px;line-height:1.15}.story[data-n=Mastre] .line p{font-size:25px;line-height:1.15}.story[data-n=Trpeza] .line p{font-size:19px}.story[data-n=Analytix] .line p{font-size:14px}.kind{margin-top:2px!important}
+ .line{top:calc(var(--h) - 200px);bottom:auto;height:146px;gap:2px;align-content:start}.line p{line-height:1.4}
+ .shot,#old{inset:calc(var(--dock) + 92px) 0 212px}#old{width:100%;height:calc(100% - var(--dock) - 304px);-webkit-mask-image:none;mask-image:none}.photo .pic_::after{content:none}.name h3 img{width:auto;height:58px;margin:0}.shot img,.shot video{max-width:92%;max-height:94%}.pair .shot img{max-width:none;max-height:100%;border-radius:20px}.pair .shot img:not(.lead){display:none}
  .has .shot img:not(.alt){display:none}.has .shot .alt{display:block}.wall .tilt{inset:-10% -34% -10% -22%;gap:12px}.wall .col{gap:12px}.wall .pic_::after{background:linear-gradient(#0a0a0a,#0a0a0a00 12% 88%,#0a0a0a)}
- #reel::before{inset:calc(100svh - 188px) 0 auto;width:100%;height:188px;background:#0a0a0afc}.pair .pic_{padding-top:22px}
+ #reel::before{inset:calc(var(--h) - 212px) 0 auto;width:100%;height:412px;z-index:2;background:#0a0a0afc}.pair .pic_{padding-top:22px}
  .stay{background:#0a0a0a;box-shadow:0 0 0 30px #0a0a0a;clip-path:inset(-14px -30px)}.name{height:80px}
- .shot{top:calc(var(--k)*(100svh - var(--dock)) + 92px);height:calc(100svh - var(--dock) - 280px);bottom:auto}.photo .shot{padding-block:0}
+ .shot{top:calc(var(--k)*(var(--h) - var(--dock)) + 92px);height:calc(var(--h) - var(--dock) - 304px);bottom:auto}.photo .shot{padding-block:0}
  #idx a{font-size:12px;letter-spacing:-.02em}#idx{left:0;right:0;bottom:0;width:auto;padding:0 var(--pad);justify-content:space-between;flex-wrap:nowrap;gap:0;background:#0a0a0a;border-top:1px solid var(--line)}
  #me .words,#you .words{max-width:none;padding:26px var(--pad) 84px;gap:16px}#me .words{grid-template-columns:minmax(0,1fr);gap:22px}#me h2{font-size:38px;line-height:1.12;padding-inline-end:110px;min-height:2.24em}#me .words p{font-size:17px}.tale{gap:13px}#you .words{align-content:center}
  #you .words{grid-template-columns:minmax(0,1fr);gap:0;padding-top:26px}#open{position:static;gap:16px}#said{margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}#said p,#said .long p:first-child{font-size:16px}
@@ -162,6 +162,7 @@ let ru=false;const t=a=>Array.isArray(a)?a[+ru]:a;
 const bare=(a,sep='\n')=>t(a).replace(/\.\s+(?=[A-ZА-ЯЁ])/g,sep).replace(/\.$/,'');
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;if(still)document.body.classList.add('still');
+let wideAt=0;const measure=()=>{const r=document.documentElement,w=r.clientWidth;if(touch&&w===wideAt)return false;wideAt=w;r.style.setProperty('--h',innerHeight+'px');r.style.setProperty('--spare',touch?'120px':'0px');return true};measure();
 const B='https://www.behance.net/gallery/';
 // each case is a short story. k: cut = one screen, pair = two phones, photo, video, warp = numbers pulled into threads. m: another picture for phones
 const cases=[
@@ -224,20 +225,20 @@ cases.forEach((c,i)=>{const d=c.box=el('article','story'),n=c.name=el('div','sta
   if(s.k==='wall'){const tilt=el('div','tilt');s.i.forEach(col=>{const c=el('div','col');[...col,...col].forEach(n=>c.append(make(n,1)));tilt.append(c)});box.append(tilt)}else s.i.forEach((n,j)=>box.append(make(n,j)));
   if(s.m){const m=make(s.m,1);m.className='alt';box.append(m)}shot_.append(box);s.shot=shot_;s.box=box;s.line=line;shot_.style.setProperty('--k',reel.length);f.append(shot_,line);if(c.typed)s.p.classList.add('typed');d.append(f);s.of=i;reel.push(s)});
  $('#reel').append(d);const b=$('#idx').children[i];b.onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();go('cases',i)};c.b=b});
-$('#reel').append(old,unit);$('#reel').style.height=`calc(${reel.length}*(100svh - var(--dock)))`;
+$('#reel').append(old,unit);$('#reel').style.height=`calc(${reel.length}*(var(--h) - var(--dock)))`;
 let unitH=0;const step=()=>unitH||(unitH=unit.offsetHeight||1),soft=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)};
 let pos=0,said=-1,busy=0;
 
 // the page scrolls as any page does: words stay, pictures travel with the hand
 function paint_(){const k=Math.min(reel.length-1,Math.max(0,Math.round(pos)));
  reel.forEach((s,n)=>s.shot.classList.toggle('on',Math.abs(n-pos)<1.9));
- shot=k;open=reel[k].of;old.classList.toggle('on',cases[open].how==='film');
+ if(k!==said)reel.slice(k,k+4).forEach(s=>s.box.querySelectorAll('img').forEach(m=>m.loading='eager'));shot=k;open=reel[k].of;old.classList.toggle('on',cases[open].how==='film');
  if(k!==said){if(said>=0)reel[said].line.classList.remove('on');said=k;reel[k].line.classList.add('on');type(reel[k],cases[open].typed);cases.forEach((c,i)=>{c.name.classList.toggle('on',i===open);i===open?c.b.setAttribute('aria-current','true'):c.b.removeAttribute('aria-current')})}}
-function seen(){if(room!=='cases')return;pos=Math.max(0,Math.min(reel.length-1,scrollY/step()));if(!busy)busy=requestAnimationFrame(()=>{busy=0;if(room==='cases')paint_()})}
+let moved_=0;function seen(){moved_=performance.now();if(room!=='cases')return;pos=Math.max(0,Math.min(reel.length-1,scrollY/step()));if(!busy)busy=requestAnimationFrame(()=>{busy=0;if(room==='cases')paint_()})}
 function jump(i){unitH=0;said=-1;reel.forEach(s=>s.line.classList.remove('on'));pos=cases[i].at;scrollTo(0,pos*step());paint_()}
 function rest(){reel.forEach(s=>{s.shot.classList.remove('on');s.line.classList.remove('on');clearTimeout(s.clock)});cases.forEach(c=>c.name.classList.remove('on'));old.classList.remove('on');said=-1}
 function turn(d){const k=Math.max(0,Math.min(reel.length-1,Math.round(pos)+d));scrollTo({top:k*step(),behavior:still?'instant':'smooth'})}
-addEventListener('scroll',seen,{passive:true});addEventListener('resize',()=>{const h=unit.offsetHeight,was=unitH;unitH=h;if(room==='cases'&&h&&h!==was){const k=shot;scrollTo(0,k*step());pos=k;paint_()}});
+addEventListener('scroll',seen,{passive:true});addEventListener('resize',()=>{if(!measure())return;const k=shot,was=unitH;unitH=0;if(room==='cases'&&step()!==was){scrollTo(0,k*step());pos=k;paint_()}});
 // old film over Sjaj: grain, scratches, dust and a lamp that is not quite steady
 {const W=old.width=480,H=old.height=300,x=old.getContext('2d'),grain=Array.from({length:5},()=>{const c=el('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=34}g.putImageData(im,0,0);return c});let n=0,lines=[];
  const frame=()=>{if(!old.classList.contains('on'))return;n++;x.clearRect(0,0,W,H);x.fillStyle=`rgba(0,0,0,${(.05+Math.random()*.1).toFixed(2)})`;x.fillRect(0,0,W,H);x.drawImage(grain[n%5],0,0);if(Math.random()<.16)lines.push({x:Math.random()*W,l:4+Math.random()*22,d:Math.random()<.3});
@@ -326,7 +327,7 @@ if(back){const g=back.g,c=$('#lava');let tx=.1,ty=-.2,vx=0,vy=0,vt=0,pace=0,prev
   vx=e.clientX;vy=e.clientY;vt=e.timeStamp},{passive:true});
  const spotAt=()=>{const W=c.clientWidth,H=c.clientHeight,n=Math.min(W,H);if(room!=='me')return [W/2/n-.13,H/n*.18];const e=$('#face').getBoundingClientRect(),b=c.getBoundingClientRect();return [((e.left+e.right)/2-b.left-W/2)/n,-((e.top+e.bottom)/2-b.top-H/2)/n]};
  const aim=()=>({at:spotAt(),hue:rgb(hueOf(room,open)),light:dark?0:room==='cases'?(cases[open].glyph?.8:.6):room==='sleep'?.8:.42,seeing:room==='sleep'?1:0,glyph:room==='cases'&&cases[open].glyph?1:0,spot:room==='cases'?0:1});
- let odd=0;const tick=at=>{if(room==='cases'&&(odd^=1)){requestAnimationFrame(tick);return}const d=Math.min(at-prev,50)/1000,s=aim(),f=Math.min(1,d*2.5);prev=at;back.time+=d*speed*(1+heat*2.5);heat*=Math.exp(-d*1.6);back.q=heat;
+ let odd=0;const tick=at=>{if(room==='cases'&&((odd^=1)||performance.now()-moved_<160)){requestAnimationFrame(tick);return}const d=Math.min(at-prev,50)/1000,s=aim(),f=Math.min(1,d*2.5);prev=at;back.time+=d*speed*(1+heat*2.5);heat*=Math.exp(-d*1.6);back.q=heat;
   if(back.a!==now){back.b=now;back.mix+=d*.45;if(back.mix>=1){back.a=now;back.mix=0}}back.up+=((awake?1:0)-back.up)*Math.min(1,d*(awake?16:2.2));
   back.at=(back.at||s.at).map((v,i)=>v+(s.at[i]-v)*Math.min(1,d*(room==='me'?9:5)));back.hue=back.hue.map((v,i)=>v+(s.hue[i]-v)*f);{const w=rgb(room==="cases"?hueOf(room,open):SPOT);back.tint=(back.tint||w).map((v,i)=>v+(w[i]-v)*f)}back.light+=(s.light-back.light)*f;back.seeing+=(s.seeing-back.seeing)*f;back.spot+=(s.spot-back.spot)*f;back.glyph+=(s.glyph-back.glyph)*Math.min(1,d*3.4);if(Math.abs(s.glyph-back.glyph)<.01)back.glyph=s.glyph;if(!!back.glyph!==crisp){crisp=!!back.glyph;back.size()}
   back.x+=(tx-back.x)*d*.9;back.y+=(ty-back.y)*d*.9;back.draw();requestAnimationFrame(tick)};
