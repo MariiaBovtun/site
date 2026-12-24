@@ -86,7 +86,7 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 @keyframes up{to{transform:translateY(calc(-50% - 11px))}}.shot:not(.on) .col,.shot:not(.on) img{animation-play-state:paused!important}.shot.on{will-change:transform}
 .photo .shot img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0;box-shadow:none}
 .pair .pic_{display:flex;justify-content:center;align-items:center;gap:6%}.pair .shot img{max-height:84%;max-width:40%;border-radius:26px}
-.shot .alt{display:none}
+.board .shot img{max-width:95%;max-height:88%;border-radius:18px;animation:none!important;scale:1!important}.shot .alt{display:none}
 #idx{position:fixed;left:var(--pad);bottom:20px;z-index:4;will-change:transform;display:none;flex-wrap:wrap;gap:0 20px;width:calc(36vw - var(--pad) - 16px)}
 [data-room=cases]>#idx{display:flex}
 #idx a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-size:14px;color:var(--dim)}#idx a:hover,#idx [aria-current]{color:var(--ink)}
@@ -121,6 +121,7 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
  .stay{width:calc(100vw - 2*var(--pad))}.name{bottom:auto;top:calc(var(--dock) + 12px)}.name h3{font-size:32px}.story[data-n=EVA] h3{font-size:42px}.story[data-n=Mastre] h3{font-size:54px;line-height:.9}.story .line p{font-size:16px}.line p{text-wrap:wrap}.story[data-n="937"] .line p{font-size:21px;line-height:1.15}.story[data-n=Mastre] .line p{font-size:25px;line-height:1.15}.story[data-n=Trpeza] .line p{font-size:19px}.story[data-n=Analytix] .line p{font-size:14px}.kind{margin-top:2px!important}
  .line{top:auto;bottom:52px;height:142px;gap:2px;align-content:start}.line p{line-height:1.4}
  .shot,#old{inset:calc(var(--dock) + 86px) 0 auto}#old{width:100%;height:var(--step);z-index:1;-webkit-mask-image:none;mask-image:none}.photo .pic_::after{content:none}.name h3 img{width:auto;height:46px;margin:0}.shot img,.shot video{max-width:92%;max-height:94%}.pair .shot img{max-width:43%;max-height:88%;border-radius:16px}
+ .board .pic_{align-items:start}.board .shot img{max-width:100%;max-height:min(100%,var(--fit));border-radius:0;box-shadow:none}.board .line{height:106px}#reel.flat::before{height:max(170px,calc(var(--ih) - var(--dock) - 86px - var(--step)));background:linear-gradient(#0a0a0a00,#0a0a0a 12px)}#reel.flat::after{height:92px;background:linear-gradient(#0a0a0a 84px,#0a0a0a00)}
  .has .shot img:not(.alt){display:none}.has .shot .alt{display:block}.wall .tilt{inset:-10% -34% -10% -22%;gap:12px}.wall .col{gap:12px}.wall .pic_::after{background:linear-gradient(#0a0a0a,#0a0a0a00 12% 88%,#0a0a0a)}
  #reel::before{inset:auto 0 0;width:100%;height:236px;z-index:2;background:linear-gradient(#0a0a0a00,#0a0a0a 36px)}#reel::after{content:"";position:fixed;inset:var(--dock) 0 auto;height:114px;z-index:2;background:linear-gradient(#0a0a0a 84px,#0a0a0a00)}
  .name{height:80px}
@@ -162,38 +163,45 @@ let ru=false;const t=a=>Array.isArray(a)?a[+ru]:a;
 const bare=(a,sep='\n')=>t(a).replace(/\.\s+(?=[A-ZА-ЯЁ])/g,sep).replace(/\.$/,'');
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;if(still)document.body.classList.add('still');
-let wideAt=0;const measure=()=>{const r=document.documentElement,w=r.clientWidth;if(touch&&w===wideAt)return false;wideAt=w;const S=[screen.width,screen.height].sort((a,b)=>a-b);r.style.setProperty('--h',(touch&&w<=820?Math.max(innerHeight,S[innerHeight>w?1:0]-62):innerHeight)+'px');r.style.setProperty('--spare',touch?'120px':'0px');return true};measure();
+let wideAt=0;const measure=()=>{const r=document.documentElement,w=r.clientWidth;if(touch&&w===wideAt)return false;wideAt=w;const S=[screen.width,screen.height].sort((a,b)=>a-b);r.style.setProperty('--h',(touch&&w<=820?Math.max(innerHeight,S[innerHeight>w?1:0]-62):innerHeight)+'px');r.style.setProperty('--fit',Math.max(250,innerHeight-380)+'px');r.style.setProperty('--ih',innerHeight+'px');r.style.setProperty('--spare',touch?'120px':'0px');return true};measure();
 const B='https://www.behance.net/gallery/';
 // each case is a short story. k: cut = one screen, pair = two phones, photo, video, warp = numbers pulled into threads. m: another picture for phones
 const cases=[
 {n:"937",hue:"#39d977",typed:"term",kind:["An app for the night shift","Приложение для ночной смены"],url:B+"260324143/Order-937-Warehouse-Shift-App-Inspired-by-Alien-1979",s:[
  {k:"photo",i:["n-f04"],say:["Night shift. The screen says: keep loading. It doesn't say who decided.","Ночная смена. Экран велит грузить дальше. Кто решил, не говорит."]},
  {k:"pair",i:["n-order","n-keys"],lead:1,say:["Now anyone can ask why. And a risky order needs two keys: the floor and the office.","Теперь любой может спросить почему. А рискованный приказ открывают два ключа: склад и офис."]},
- {k:"photo",i:["n-f10"],say:["In the morning everyone goes home. The cat too.","Утром домой уходят все. И кот."]}]},
+ {k:"photo",i:["n-f10"],say:["In the morning everyone goes home. The cat too.","Утром домой уходят все. И кот."]},
+ {k:"board",i:["bd-p937"],m:"bd-p937-m",say:["The whole night on one screen. Who, why and how long to warmth.", "Вся ночь на одном экране. Кто, зачем и сколько до тепла."]}]},
 {n:"Mastre",hue:"#9a7be0",kind:["An app for a garage","Приложение для автосервиса"],url:B+"260430333/Mastre-Garage-App-for-Clients-and-Owners-UXUI",s:[
  {k:"photo",i:["m-car"],say:["The client shows where it hurts","Клиент показывает, где болит"]},
  {k:"pair",i:["m-yes","m-day"],lead:1,say:["The owner already knows what to fix","Хозяин уже знает, что чинить"]},
- {k:"photo",i:["m-whole"],say:["A good garage fixes the car. A great one remembers it","Хороший сервис чинит машину. Отличный её помнит"]}]},
+ {k:"photo",i:["m-whole"],say:["A good garage fixes the car. A great one remembers it","Хороший сервис чинит машину. Отличный её помнит"]},
+ {k:"board",i:["bd-mastre"],m:"bd-mastre-m",say:["A garage day on one screen. Only the Corolla is late", "День сервиса на одном экране. Опоздает только Corolla"]}]},
 {n:"Analytix",hue:"#98a1ae",glyph:1,kind:["C-level dashboard","Дашборд для руководства"],url:B+"260281747/Analytix-BI-iGaming-C-Level-Dashboard-UXUI-Rebrand",s:[
  {k:"wall",i:[["an-dark","an-table","an-cards"],["an-light","an-chart-m","analytix-login"]],say:["One screen instead of ten reports: numbers, charts, tables, sign-in. Dark and light.","Один экран вместо десяти отчётов: цифры, графики, таблицы, вход. Тёмный и светлый."]},
  {k:"cut",i:["an-cards"],m:"an-card",say:["A number went wrong. Its card turned red before anyone asked.","Показатель вышел за порог. Карточка покраснела раньше, чем кто-то спросил."]},
- {k:"cut",i:["an-chart-m"],say:["Normal has a shape. Anything outside it is visible at once.","У нормы есть форма. Всё, что из неё выпало, видно сразу."]}]},
+ {k:"cut",i:["an-chart-m"],say:["Normal has a shape. Anything outside it is visible at once.","У нормы есть форма. Всё, что из неё выпало, видно сразу."]},
+ {k:"board",i:["bd-analytix"],m:"bd-analytix-m",say:["Many charts, one question. Where to look today.", "Много графиков, один вопрос. Куда смотреть сегодня."]}]},
 {n:"Sjaj",logo:"sjaj-title.png",hue:"#c22a26",typed:"key",how:"film",kind:["Coworking for parents","Коворкинг для родителей"],url:B+"259972453/Sjaj-Coworking-for-Working-Parents-UXUI",s:[
  {k:"photo",i:["sj-type"],say:["In the film, Jack worked next to his family. It ended badly.","В фильме Джек работал рядом с семьёй. Кончилось плохо."]},
  {k:"photo",i:["sj-glass"],say:["In the sequel he rents a desk. The child is ten steps away, behind the glass.","В сиквеле он снимает стол. Ребёнок в десяти шагах, за стеклом."]},
- {k:"photo",i:["sj-phone"],say:["No camera. One line from the carer: building a tower, all good.","Без камеры. Одна строка от воспитателя: строит башню, всё хорошо."]}]},
+ {k:"photo",i:["sj-phone"],say:["No camera. One line from the carer: building a tower, all good.","Без камеры. Одна строка от воспитателя: строит башню, всё хорошо."]},
+ {k:"board",i:["bd-sjaj"],m:"bd-sjaj-m",say:["Ana’s whole Tuesday. Red only when it matters.", "Вторник Аны целиком. Красное только по делу."]}]},
 {n:"EVA",hue:"#7ea6f7",kind:["AI CRM for event venues","CRM с ИИ для площадок мероприятий"],url:B+"259723261/EVA-Event-Venue-Agent-AI-CRM-UXUI",s:[
  {k:"wall",i:[["eva-app","eva-bars","eva-m"],["eva-chart","eva-book","eva-chart-m"]],say:["Requests come in at night. By morning EVA has read them, sorted them and drafted the replies.","Заявки приходят ночью. К утру EVA всё прочитала, разложила и написала ответы."]},
  {k:"cut",i:["eva-app"],m:"eva-m",say:["Good morning. Three replies were written overnight, you only approve them.","Доброе утро. Три ответа написаны за ночь, остаётся одобрить."]},
- {k:"cut",i:["eva-chart"],m:"eva-chart-m",say:["Every Saturday is a column of light. Blue means two clients want the same date.","Каждая суббота это столбик света. Голубой значит, что дату хотят двое."]}]},
+ {k:"cut",i:["eva-chart"],m:"eva-chart-m",say:["Every Saturday is a column of light. Blue means two clients want the same date.","Каждая суббота это столбик света. Голубой значит, что дату хотят двое."]},
+ {k:"board",i:["bd-eva"],m:"bd-eva-m",say:["Nine Saturdays are free. Two are already contested.", "Девять суббот свободны. За две уже спорят."]}]},
 {n:"Trpeza",hue:"#ff6a2b",kind:["Restaurant group operations","Управление сетью ресторанов"],url:B+"259650359/Trpeza-Restaurant-Group-Operations-UXUI",s:[
  {k:"wall",i:[["tr-main","tr-ops","tr-card"],["tr-net","tr-light","tr-land"]],say:["Eight restaurants, one owner, one morning. Two of them need you today, the other six are fine.","Восемь ресторанов, один владелец, одно утро. Двум ты сегодня нужен, шесть справятся сами."]},
  {k:"cut",i:["tr-card"],say:["The card says why: two cooks instead of three. And what it costs to wait.","Карточка говорит, почему: два повара вместо трёх. И сколько стоит подождать."]},
- {k:"cut",i:["tr-fix"],say:["Three ways to fix it. The owner only chooses.","Три способа исправить. Владельцу остаётся выбрать."]}]},
+ {k:"cut",i:["tr-fix"],say:["Three ways to fix it. The owner only chooses.","Три способа исправить. Владельцу остаётся выбрать."]},
+ {k:"board",i:["bd-trpeza"],m:"bd-trpeza-m",say:["Eight restaurants on one screen. Only two need you.", "Восемь ресторанов на одном экране. Зовут только два."]}]},
 {n:"Godfeather",hue:"#ff9320",kind:["Rotisserie ordering","Заказ курицы-гриль"],url:B+"259654343/The-Godfeather-Rotisserie-Ordering-UXUI",s:[
  {k:"pair",i:["gf-7","gf-spit"],lead:0,say:["Every evening, one question: is it ready? Seven are. Pick yours right off the spit.","Каждый вечер один вопрос: готова? Готовы семь. Выбирай прямо с вертела."]},
  {k:"cut",i:["gf-site"],say:["The website speaks like the family does.","Сайт говорит так, как принято в семье."]},
- {k:"photo",i:["gf-table"],say:["Sunday family table. An offer you can't refuse.","Воскресный стол. Предложение, от которого невозможно отказаться."]}]}];
+ {k:"photo",i:["gf-table"],say:["Sunday family table. An offer you can't refuse.","Воскресный стол. Предложение, от которого невозможно отказаться."]},
+ {k:"board",i:["bd-god"],m:"bd-god-m",say:["Seven ready, three roasting. Two are already taken.", "Семь готовы, три на подходе. Две уже заняты."]}]}];
 const dream=[["who decided to keep loading?","кто решил грузить дальше?",0],["one number just went red","один показатель покраснел",2],["all work and some play","много работы и немного игры",3],["two clients, one Saturday","два клиента, одна суббота",4],["eight restaurants, two need you","восемь ресторанов, двум ты нужен",5],["normal has a shape","у нормы есть форма",2]].map(([a,b,i])=>({i,say:[a,b]}));
 const noise=[["who's on Saturday?","кто в субботу?"],["boss, quick question","шеф, есть вопрос"],["revenue??","выручка??"],["3 missed calls","3 пропущенных"],["the fridge again","опять холодильник"],["where are the keys","где ключи"],["final_final_v3","итог_итог_v3"],["two stars","две звезды"],["did you see my message?","ты видел сообщение?"],["the cook is ill","повар заболел"]];
 const sorry=[["That's what a spreadsheet sounds like from inside.","Вот так таблица звучит изнутри."],["Again? You must own a business.","Опять? У тебя, наверное, свой бизнес."],["Fine. I'm writing this down.","Ладно. Я записываю."]];
@@ -218,7 +226,7 @@ function hints(){const L=el('button','',ru?'en':'ru');L.id='lang';L.type='button
 
 
 // cases: the words stay in place, the pictures share one stage, and the scroll drives the change
-const wide={"m-car":[1800,1128],"m-whole":[1800,1128],"m-yes":[862,1642],"m-day":[862,1642],"an-card":[460,345],"an-cards":[990,355],"an-chart-m":[900,507],"an-dark":[1700,931],"an-light":[1100,618],"an-table":[1100,296],"analytix-login":[1280,720],"eva-app":[1500,942],"eva-bars":[1100,220],"eva-book":[1100,298],"eva-chart-m":[720,480],"eva-chart":[1244,772],"eva-m":[870,590],"gf-7":[780,1688],"gf-site":[1700,956],"gf-spit":[780,1688],"gf-table":[1568,1264],"n-f04":[1400,788],"n-f10":[1400,788],"n-keys":[780,1688],"n-order":[780,1688],"sj-glass":[1500,844],"sj-phone":[1500,844],"sj-type":[1500,844],"tr-card":[1242,816],"tr-fix":[830,1510],"tr-land":[1100,916],"tr-light":[1100,649],"tr-main":[1700,1003],"tr-net":[1100,733],"tr-ops":[1100,718]},reel=[],old=el('canvas'),unit=el('div');old.id='old';unit.id='step';
+const wide={"bd-p937":[1860,1140],"bd-p937-m":[1179,1143],"bd-mastre":[1860,1140],"bd-mastre-m":[1179,1143],"bd-analytix":[1860,1140],"bd-analytix-m":[1179,1143],"bd-sjaj":[1860,1140],"bd-sjaj-m":[1179,1143],"bd-eva":[1860,1140],"bd-eva-m":[1179,1143],"bd-trpeza":[1860,1140],"bd-trpeza-m":[1179,1143],"bd-god":[1860,1140],"bd-god-m":[1179,1143],"m-car":[1800,1128],"m-whole":[1800,1128],"m-yes":[862,1642],"m-day":[862,1642],"an-card":[460,345],"an-cards":[990,355],"an-chart-m":[900,507],"an-dark":[1700,931],"an-light":[1100,618],"an-table":[1100,296],"analytix-login":[1280,720],"eva-app":[1500,942],"eva-bars":[1100,220],"eva-book":[1100,298],"eva-chart-m":[720,480],"eva-chart":[1244,772],"eva-m":[870,590],"gf-7":[780,1688],"gf-site":[1700,956],"gf-spit":[780,1688],"gf-table":[1568,1264],"n-f04":[1400,788],"n-f10":[1400,788],"n-keys":[780,1688],"n-order":[780,1688],"sj-glass":[1500,844],"sj-phone":[1500,844],"sj-type":[1500,844],"tr-card":[1242,816],"tr-fix":[830,1510],"tr-land":[1100,916],"tr-light":[1100,649],"tr-main":[1700,1003],"tr-net":[1100,733],"tr-ops":[1100,718]},reel=[],old=el('canvas'),unit=el('div');old.id='old';unit.id='step';
 cases.forEach((c,i)=>{const d=c.box=el('article','story'),n=c.name=el('div','stay name'),h=el('h3','',c.logo?null:c.n);if(c.logo){const m=el('img');m.src='/img/'+c.logo;m.alt=c.n;h.append(m)}c.kindp=el('p','kind');n.append(h,c.kindp);d.style.setProperty('--hue',c.hue);d.dataset.n=c.n;d.append(n);c.at=reel.length;
  c.s.forEach(s=>{const f=el('div','frame '+s.k+(s.m?' has':'')),shot_=el('div','shot'),box=el('div','pic_'),line=el('div','stay line');s.p=el('p');s.a=el('a');s.a.href=c.url;line.append(s.p,s.a);
   const make=(n,j)=>{const m=el('img');m.decoding='async';m.loading='lazy';m.src='/img/'+n+(n.startsWith('sj-')?'-f':'')+'.jpg';m.alt='';[m.width,m.height]=wide[n];if(j===(s.lead||0))m.classList.add('lead');return m};
@@ -232,7 +240,7 @@ let pos=0,said=-1,busy=0;
 // the page scrolls as any page does: words stay, pictures travel with the hand
 function paint_(){const k=Math.min(reel.length-1,Math.max(0,Math.round(pos)));
  reel.forEach((s,n)=>s.shot.classList.toggle('on',Math.abs(n-pos)<1.9));
- if(k!==said)reel.slice(k,k+4).forEach(s=>s.box.querySelectorAll('img').forEach(m=>m.loading='eager'));shot=k;open=reel[k].of;old.classList.toggle('on',cases[open].how==='film');
+ if(k!==said)reel.slice(k,k+4).forEach(s=>s.box.querySelectorAll('img').forEach(m=>{if(getComputedStyle(m).display!=='none')m.loading='eager'}));shot=k;open=reel[k].of;old.classList.toggle('on',cases[open].how==='film'&&reel[k].k!=='board');$('#reel').classList.toggle('flat',reel[k].k==='board');
  if(k!==said){if(said>=0)reel[said].line.classList.remove('on');said=k;reel[k].line.classList.add('on');type(reel[k],cases[open].typed);cases.forEach((c,i)=>{c.name.classList.toggle('on',i===open);i===open?c.b.setAttribute('aria-current','true'):c.b.removeAttribute('aria-current')})}}
 function seen(){if(room!=='cases')return;pos=Math.max(0,Math.min(reel.length-1,scrollY/step()));if(!busy)busy=requestAnimationFrame(()=>{busy=0;if(room==='cases')paint_()})}
 function jump(i){unitH=0;said=-1;reel.forEach(s=>s.line.classList.remove('on'));pos=cases[i].at;scrollTo(0,pos*step());paint_()}
