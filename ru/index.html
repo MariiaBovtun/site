@@ -167,7 +167,7 @@ const cases=[
  {k:"photo",i:["n-f04"],say:["Night shift. The screen says: keep loading. It doesn't say who decided.","Ночная смена. Экран велит грузить дальше. Кто решил, не говорит."]},
  {k:"pair",i:["n-order","n-keys"],lead:1,say:["Now anyone can ask why. And a risky order needs two keys: the floor and the office.","Теперь любой может спросить почему. А рискованный приказ открывают два ключа: склад и офис."]},
  {k:"photo",i:["n-f10"],say:["In the morning everyone goes home. The cat too.","Утром домой уходят все. И кот."]}]},
-{n:"Mastre",hue:"#9a7be0",kind:["An app for a garage","Приложение для автосервиса"],url:"/cases/mastre/",s:[
+{n:"Mastre",hue:"#9a7be0",kind:["An app for a garage","Приложение для автосервиса"],url:B+"260430333/Mastre-Garage-App-for-Clients-and-Owners-UXUI",s:[
  {k:"photo",i:["m-car"],say:["The client shows where it hurts","Клиент показывает, где болит"]},
  {k:"pair",i:["m-yes","m-day"],lead:1,say:["The owner already knows what to fix","Хозяин уже знает, что чинить"]},
  {k:"photo",i:["m-whole"],say:["A good garage fixes the car. A great one remembers it","Хороший сервис чинит машину. Отличный её помнит"]}]},
@@ -244,7 +244,7 @@ addEventListener('scroll',seen,{passive:true});addEventListener('resize',()=>{co
 // 937 types like a terminal, Sjaj like a typewriter
 function type(s,on){const full=bare(s.say);clearTimeout(s.clock);if(!on||still){s.p.textContent=full;return}let n=0;const a=el('s'),b=el('u');s.p.replaceChildren(a,b);const key=on==='key';
  const step=()=>{a.textContent=full.slice(0,n);b.textContent=full.slice(n);if(n++<full.length)s.clock=setTimeout(step,key?45+Math.random()*75+(/[\n,]/.test(full[n-2])?260:0):26);else s.clock=setTimeout(()=>{s.p.textContent=full},1800)};s.clock=setTimeout(step,420)}
-function words(){cases.forEach(c=>{c.kindp.textContent=t(c.kind);c.s.forEach(s=>{clearTimeout(s.clock);s.p.textContent=bare(s.say);s.a.textContent=t(["See the case","Смотреть кейс"]);if(c.url[0]==='/')s.a.href=(ru?'/ru':'')+c.url})})}
+function words(){cases.forEach(c=>{c.kindp.textContent=t(c.kind);c.s.forEach(s=>{clearTimeout(s.clock);s.p.textContent=bare(s.say);s.a.textContent=t(["See the case","Смотреть кейс"])})})}
 addEventListener('keydown',e=>{if(room==='cases'&&/^(Arrow(Left|Right|Up|Down)|Page(Up|Down))$/.test(e.key)){e.preventDefault();turn(/Right|Down/.test(e.key)?1:-1)}});
 
 // what the page noticed. Counted here, sent nowhere
