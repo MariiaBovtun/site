@@ -71,7 +71,7 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 .line a{min-height:44px;display:flex;align-items:center;color:color-mix(in oklab,var(--hue) 72%,#fff)}
 .shot{position:fixed;inset:var(--dock) 0 0 36%;display:grid;grid-template:100%/100%;place-items:center;visibility:hidden;z-index:1;overflow:hidden}.shot.on{visibility:visible}
 .shot{position:absolute;top:calc(var(--k)*(var(--h) - var(--dock)));bottom:auto;height:calc(var(--h) - var(--dock))}
-.photo .shot{padding-block:5vh}.photo .pic_{position:relative;inset:auto;height:100%;width:100%}
+.photo .shot{padding-block:0}.photo .pic_{position:relative;inset:auto;height:100%;width:100%}
 #old{position:fixed;inset:var(--dock) 0 0 36%;width:64%;height:calc(100% - var(--dock));z-index:2;pointer-events:none;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(90deg,#0000,#000 24%);mask-image:linear-gradient(90deg,#0000,#000 24%)}#old.on{opacity:1}
 .photo .pic_::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0a,#0a0a0a00 24%)}
 .story[data-n=Sjaj] .shot img{animation:weave .9s steps(1) infinite;scale:1.02}
@@ -114,6 +114,7 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 
 #hints{display:flex;gap:4px 26px;color:#8f8a84}#hints button{min-height:44px;min-width:32px}#hints button:hover,#hints [aria-current]{color:var(--ink)}#hints #lang{color:#77726c}#hints #lang:hover{color:var(--ink)}
 
+@media(min-width:821px) and (pointer:coarse){html:has(body[data-room=cases]){scroll-snap-type:y mandatory}.shot{scroll-snap-align:start;scroll-margin-top:var(--dock)}}
 @media(max-width:820px){
  :root{--dock:124px;--step:max(250px,calc(var(--h) - var(--dock) - 286px))}
  html:has(body[data-room=cases]){scroll-snap-type:y mandatory}.shot{scroll-snap-align:start;scroll-margin-top:calc(var(--dock) + 86px)}
@@ -170,18 +171,14 @@ const B='https://www.behance.net/gallery/';
 const cases=[
 {n:"937",hue:"#39d977",typed:"term",kind:["An app for the night shift","Приложение для ночной смены"],url:B+"260324143/Order-937-Warehouse-Shift-App-Inspired-by-Alien-1979",s:[
  {k:"photo",i:["n-f04"],say:["Night shift. The screen says: keep loading. It doesn't say who decided.","Ночная смена. Экран велит грузить дальше. Кто решил, не говорит."]},
- {k:"pair",i:["n-order","n-keys"],lead:1,say:["Now anyone can ask why. And a risky order needs two keys: the floor and the office.","Теперь любой может спросить почему. А рискованный приказ открывают два ключа: склад и офис."]},
- {k:"photo",i:["n-f10"],say:["In the morning everyone goes home. The cat too.","Утром домой уходят все. И кот."]},
- {k:"board",i:["bd-p937"],m:"bd-p937-m",say:["The whole night on one screen. Who, why and how long to warmth.", "Вся ночь на одном экране. Кто, зачем и сколько до тепла."]}]},
+ {k:"board",i:["bd-p937"],m:"bd-p937-m",say:["The whole night on one screen. Who, why and how long to warmth.", "Вся ночь на одном экране. Кто, зачем и сколько до тепла."]},
+ {k:"photo",i:["n-f10"],say:["In the morning everyone goes home. The cat too.","Утром домой уходят все. И кот."]}]},
 {n:"Mastre",hue:"#9a7be0",kind:["An app for a garage","Приложение для автосервиса"],url:B+"260430333/Mastre-Garage-App-for-Clients-and-Owners-UXUI",s:[
  {k:"photo",i:["m-car"],say:["The client shows where it hurts","Клиент показывает, где болит"]},
  {k:"pair",i:["m-yes","m-day"],lead:1,say:["The owner already knows what to fix","Хозяин уже знает, что чинить"]},
- {k:"photo",i:["m-whole"],say:["A good garage fixes the car. A great one remembers it","Хороший сервис чинит машину. Отличный её помнит"]},
  {k:"board",i:["bd-mastre"],m:"bd-mastre-m",say:["A garage day on one screen. Only the Corolla is late", "День сервиса на одном экране. Опоздает только Corolla"]}]},
 {n:"Analytix",hue:"#98a1ae",glyph:1,kind:["C-level dashboard","Дашборд для руководства"],url:B+"260281747/Analytix-BI-iGaming-C-Level-Dashboard-UXUI-Rebrand",s:[
  {k:"wall",i:[["an-dark","an-table","an-cards"],["an-light","an-chart-m","analytix-login"]],say:["One screen instead of ten reports: numbers, charts, tables, sign-in. Dark and light.","Один экран вместо десяти отчётов: цифры, графики, таблицы, вход. Тёмный и светлый."]},
- {k:"cut",i:["an-cards"],m:"an-card",say:["A number went wrong. Its card turned red before anyone asked.","Показатель вышел за порог. Карточка покраснела раньше, чем кто-то спросил."]},
- {k:"cut",i:["an-chart-m"],say:["Normal has a shape. Anything outside it is visible at once.","У нормы есть форма. Всё, что из неё выпало, видно сразу."]},
  {k:"board",i:["bd-analytix"],m:"bd-analytix-m",say:["Many charts, one question. Where to look today.", "Много графиков, один вопрос. Куда смотреть сегодня."]}]},
 {n:"Sjaj",logo:"sjaj-title.png",hue:"#c22a26",typed:"key",how:"film",kind:["Coworking for parents","Коворкинг для родителей"],url:B+"259972453/Sjaj-Coworking-for-Working-Parents-UXUI",s:[
  {k:"photo",i:["sj-type"],say:["In the film, Jack worked next to his family. It ended badly.","В фильме Джек работал рядом с семьёй. Кончилось плохо."]},
@@ -190,19 +187,14 @@ const cases=[
  {k:"board",i:["bd-sjaj"],m:"bd-sjaj-m",say:["Ana’s whole Tuesday. Red only when it matters.", "Вторник Аны целиком. Красное только по делу."]}]},
 {n:"EVA",hue:"#7ea6f7",kind:["AI CRM for event venues","CRM с ИИ для площадок мероприятий"],url:B+"259723261/EVA-Event-Venue-Agent-AI-CRM-UXUI",s:[
  {k:"wall",i:[["eva-app","eva-bars","eva-m"],["eva-chart","eva-book","eva-chart-m"]],say:["Requests come in at night. By morning EVA has read them, sorted them and drafted the replies.","Заявки приходят ночью. К утру EVA всё прочитала, разложила и написала ответы."]},
- {k:"cut",i:["eva-app"],m:"eva-m",say:["Good morning. Three replies were written overnight, you only approve them.","Доброе утро. Три ответа написаны за ночь, остаётся одобрить."]},
- {k:"cut",i:["eva-chart"],m:"eva-chart-m",say:["Every Saturday is a column of light. Blue means two clients want the same date.","Каждая суббота это столбик света. Голубой значит, что дату хотят двое."]},
  {k:"board",i:["bd-eva"],m:"bd-eva-m",say:["Nine Saturdays are free. Two are already contested.", "Девять суббот свободны. За две уже спорят."]}]},
 {n:"Trpeza",hue:"#ff6a2b",kind:["Restaurant group operations","Управление сетью ресторанов"],url:B+"259650359/Trpeza-Restaurant-Group-Operations-UXUI",s:[
  {k:"wall",i:[["tr-main","tr-ops","tr-card"],["tr-net","tr-light","tr-land"]],say:["Eight restaurants, one owner, one morning. Two of them need you today, the other six are fine.","Восемь ресторанов, один владелец, одно утро. Двум ты сегодня нужен, шесть справятся сами."]},
- {k:"cut",i:["tr-card"],say:["The card says why: two cooks instead of three. And what it costs to wait.","Карточка говорит, почему: два повара вместо трёх. И сколько стоит подождать."]},
- {k:"cut",i:["tr-fix"],say:["Three ways to fix it. The owner only chooses.","Три способа исправить. Владельцу остаётся выбрать."]},
  {k:"board",i:["bd-trpeza"],m:"bd-trpeza-m",say:["Eight restaurants on one screen. Only two need you.", "Восемь ресторанов на одном экране. Зовут только два."]}]},
 {n:"Godfeather",hue:"#ff9320",kind:["Rotisserie ordering","Заказ курицы-гриль"],url:B+"259654343/The-Godfeather-Rotisserie-Ordering-UXUI",s:[
- {k:"pair",i:["gf-7","gf-spit"],lead:0,say:["Every evening, one question: is it ready? Seven are. Pick yours right off the spit.","Каждый вечер один вопрос: готова? Готовы семь. Выбирай прямо с вертела."]},
- {k:"cut",i:["gf-site"],say:["The website speaks like the family does.","Сайт говорит так, как принято в семье."]},
- {k:"photo",i:["gf-table"],say:["Sunday family table. An offer you can't refuse.","Воскресный стол. Предложение, от которого невозможно отказаться."]},
- {k:"board",i:["bd-god"],m:"bd-god-m",say:["Seven ready, three roasting. Two are already taken.", "Семь готовы, три на подходе. Две уже заняты."]}]}];
+ {k:"wall",i:[["gf-7","gf-site"],["gf-pick","gf-table"]],say:["Every evening, one question: is it ready? Seven are. Pick yours right off the spit.","Каждый вечер один вопрос: готова? Готовы семь. Выбирай прямо с вертела."]},
+ {k:"board",i:["bd-god"],m:"bd-god-m",say:["Seven ready, three roasting. Two are already taken.", "Семь готовы, три на подходе. Две уже заняты."]},
+ {k:"photo",i:["gf-table"],say:["Sunday family table. An offer you can't refuse.","Воскресный стол. Предложение, от которого невозможно отказаться."]}]}];
 const dream=[["who decided to keep loading?","кто решил грузить дальше?",0],["one number just went red","один показатель покраснел",2],["all work and some play","много работы и немного игры",3],["two clients, one Saturday","два клиента, одна суббота",4],["eight restaurants, two need you","восемь ресторанов, двум ты нужен",5],["normal has a shape","у нормы есть форма",2]].map(([a,b,i])=>({i,say:[a,b]}));
 const noise=[["who's on Saturday?","кто в субботу?"],["boss, quick question","шеф, есть вопрос"],["revenue??","выручка??"],["3 missed calls","3 пропущенных"],["the fridge again","опять холодильник"],["where are the keys","где ключи"],["final_final_v3","итог_итог_v3"],["two stars","две звезды"],["did you see my message?","ты видел сообщение?"],["the cook is ill","повар заболел"]];
 const sorry=[["That's what a spreadsheet sounds like from inside.","Вот так таблица звучит изнутри."],["Again? You must own a business.","Опять? У тебя, наверное, свой бизнес."],["Fine. I'm writing this down.","Ладно. Я записываю."]];
@@ -227,7 +219,7 @@ function hints(){const L=el('button','',ru?'en':'ru');L.id='lang';L.type='button
 
 
 // cases: the words stay in place, the pictures share one stage, and the scroll drives the change
-const wide={"bd-p937":[1860,1140],"bd-p937-m":[1179,1143],"bd-mastre":[1860,1140],"bd-mastre-m":[1179,1143],"bd-analytix":[1860,1140],"bd-analytix-m":[1179,1143],"bd-sjaj":[1860,1140],"bd-sjaj-m":[1179,1143],"bd-eva":[1860,1140],"bd-eva-m":[1179,1143],"bd-trpeza":[1860,1140],"bd-trpeza-m":[1179,1143],"bd-god":[1860,1140],"bd-god-m":[1179,1143],"m-car":[1800,1128],"m-whole":[1800,1128],"m-yes":[862,1642],"m-day":[862,1642],"an-card":[460,345],"an-cards":[990,355],"an-chart-m":[900,507],"an-dark":[1700,931],"an-light":[1100,618],"an-table":[1100,296],"analytix-login":[1280,720],"eva-app":[1500,942],"eva-bars":[1100,220],"eva-book":[1100,298],"eva-chart-m":[720,480],"eva-chart":[1244,772],"eva-m":[870,590],"gf-7":[780,1688],"gf-site":[1700,956],"gf-spit":[780,1688],"gf-table":[1568,1264],"n-f04":[1400,788],"n-f10":[1400,788],"n-keys":[780,1688],"n-order":[780,1688],"sj-glass":[1500,844],"sj-phone":[1500,844],"sj-type":[1500,844],"tr-card":[1242,816],"tr-fix":[830,1510],"tr-land":[1100,916],"tr-light":[1100,649],"tr-main":[1700,1003],"tr-net":[1100,733],"tr-ops":[1100,718]},reel=[],old=el('canvas'),unit=el('div');old.id='old';unit.id='step';
+const wide={"gf-pick":[780,1428],"bd-p937":[1860,1140],"bd-p937-m":[1179,1143],"bd-mastre":[1860,1140],"bd-mastre-m":[1179,1143],"bd-analytix":[1860,1140],"bd-analytix-m":[1179,1143],"bd-sjaj":[1860,1140],"bd-sjaj-m":[1179,1143],"bd-eva":[1860,1140],"bd-eva-m":[1179,1143],"bd-trpeza":[1860,1140],"bd-trpeza-m":[1179,1143],"bd-god":[1860,1140],"bd-god-m":[1179,1143],"m-car":[1800,1128],"m-whole":[1800,1128],"m-yes":[862,1642],"m-day":[862,1642],"an-card":[460,345],"an-cards":[990,355],"an-chart-m":[900,507],"an-dark":[1700,931],"an-light":[1100,618],"an-table":[1100,296],"analytix-login":[1280,720],"eva-app":[1500,942],"eva-bars":[1100,220],"eva-book":[1100,298],"eva-chart-m":[720,480],"eva-chart":[1244,772],"eva-m":[870,590],"gf-7":[780,1688],"gf-site":[1700,956],"gf-spit":[780,1688],"gf-table":[1568,1264],"n-f04":[1400,788],"n-f10":[1400,788],"n-keys":[780,1688],"n-order":[780,1688],"sj-glass":[1500,844],"sj-phone":[1500,844],"sj-type":[1500,844],"tr-card":[1242,816],"tr-fix":[830,1510],"tr-land":[1100,916],"tr-light":[1100,649],"tr-main":[1700,1003],"tr-net":[1100,733],"tr-ops":[1100,718]},reel=[],old=el('canvas'),unit=el('div');old.id='old';unit.id='step';
 cases.forEach((c,i)=>{const d=c.box=el('article','story'),n=c.name=el('div','stay name'),h=el('h3','',c.logo?null:c.n);if(c.logo){const m=el('img');m.src='/img/'+c.logo;m.alt=c.n;h.append(m)}c.kindp=el('p','kind');n.append(h,c.kindp);d.style.setProperty('--hue',c.hue);d.dataset.n=c.n;d.append(n);c.at=reel.length;
  c.s.forEach(s=>{const f=el('div','frame '+s.k+(s.m?' has':'')),shot_=el('div','shot'),box=el('div','pic_'),line=el('div','stay line');s.p=el('p');s.a=el('a');s.a.href=c.url;line.append(s.p,s.a);
   const make=(n,j)=>{const m=el('img');m.decoding='async';m.loading='lazy';m.src='/img/'+n+(n.startsWith('sj-')?'-f':'')+'.jpg';m.alt='';[m.width,m.height]=wide[n];if(j===(s.lead||0))m.classList.add('lead');return m};
