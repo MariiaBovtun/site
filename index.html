@@ -178,7 +178,7 @@ const cases=[
  {k:"photo",i:["m-car"],say:["The client shows where it hurts","Клиент показывает, где болит"]},
  {k:"pair",i:["m-yes","m-day"],lead:1,say:["The owner already knows what to fix","Хозяин уже знает, что чинить"]},
  {k:"board",i:["bd-mastre"],m:"bd-mastre-m",say:["A garage day on one screen. Only the Corolla is late", "День сервиса на одном экране. Опоздает только Corolla"]}]},
-{n:"Alasia",hue:"#e0245e",how:"velvet",kind:["Dashboard for a chain of shops, concept in progress","Дашборд для сети магазинов, концепт в работе"],url:"/cases/alasia/",s:[
+{n:"Alasia",hue:"#e0245e",how:"velvet",kind:["Dashboard for a chain of shops, concept in progress","Дашборд для сети магазинов, концепт в работе"],url:B+"260519883/Alasia-Retail-BI-Dashboard-for-a-Chain-of-Shops-UXUI",s:[
  {k:"wall",i:[["bi-dark","bi-table","bi-cards"],["bi-login","bi-light","bi-chart"]],say:["Numbers have a nap, like velvet. You see at once which shop goes against it","У цифр есть ворс, как у бархата. Сразу видно, какой магазин идёт против"]},
  {k:"board",i:["bd-bi"],m:"bd-bi-m",say:["1,155 tried it on and left\nSizes 40 and 42 were gone by Thursday","1155 примерили и ушли\n40-й и 42-й кончились к четвергу"]}]},
 {n:"Sjaj",logo:"sjaj-title.png",hue:"#c22a26",typed:"key",how:"film",kind:["Coworking for parents","Коворкинг для родителей"],url:B+"259972453/Sjaj-Coworking-for-Working-Parents-UXUI",s:[
@@ -251,7 +251,7 @@ addEventListener('scroll',seen,{passive:true});addEventListener('resize',()=>{if
 // 937 types like a terminal, Sjaj like a typewriter
 function type(s,on){const full=bare(s.say);clearTimeout(s.clock);if(!on||still){s.p.textContent=full;return}let n=0;const a=el('s'),b=el('u');b.textContent=full;s.p.replaceChildren(a,b);const key=on==='key';
  const step=()=>{a.textContent=full.slice(0,n);b.textContent=full.slice(n);if((n+=touch?2:1)<=full.length+1)s.clock=setTimeout(step,key?45+Math.random()*75+(/[\n,]/.test(full[n-2])?260:0):26);else s.clock=setTimeout(()=>{s.p.textContent=full},1800)};s.clock=setTimeout(step,touch?90:420)}
-function words(){cases.forEach(c=>{c.kindp.textContent=t(c.kind);c.s.forEach(s=>{clearTimeout(s.clock);s.p.textContent=bare(s.say);s.a.textContent=t(["See the case","Смотреть кейс"]);if(c.url[0]==='/')s.a.href=(ru?'/ru':'')+c.url})})}
+function words(){cases.forEach(c=>{c.kindp.textContent=t(c.kind);c.s.forEach(s=>{clearTimeout(s.clock);s.p.textContent=bare(s.say);s.a.textContent=t(["See the case","Смотреть кейс"])})})}
 addEventListener('keydown',e=>{if(room==='cases'&&/^(Arrow(Left|Right|Up|Down)|Page(Up|Down))$/.test(e.key)){e.preventDefault();turn(/Right|Down/.test(e.key)?1:-1)}});
 
 // what the page noticed. Counted here, sent nowhere
