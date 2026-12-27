@@ -6,36 +6,36 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><script>PUB=1</script>
 <link rel="stylesheet" href="/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f1eeea;--dim:#a8a39d;--line:#2b2927;--spot:#62d98a;--pad:max(4vw,20px);--mono:"Martian Mono",ui-monospace,monospace;--thin:"Roboto Flex",Geologica,sans-serif}
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f1eeea;--dim:#a8a39d;--line:#2b2927;--spot:#62d98a;--pad:max(4vw,20px);--mono:Jura,sans-serif;--thin:Jura,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Geologica,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Jura,sans-serif}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(38vmax 34vmax at 88% 12%,#62d98a26,#0000 70%),radial-gradient(44vmax 40vmax at 34% 96%,#8f969b2b,#0000 70%)}
 h1,h2,p,fieldset,legend,dl,dd,dt{margin:0;padding:0;border:0;font-weight:inherit}
 button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit;text-underline-offset:6px;text-decoration-thickness:1px}a:hover{color:var(--spot)}
 :focus-visible{outline:1px solid var(--spot);outline-offset:5px}
-header{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;padding:12px var(--pad);border-bottom:1px solid var(--line);font:300 13px/1.6 var(--mono);color:var(--dim)}
+header{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;padding:12px var(--pad);border-bottom:1px solid var(--line);font:300 13px/1.6 "Martian Mono",monospace;color:var(--dim)}
 header button,header a{min-height:44px;display:flex;align-items:center;text-decoration:none}header .r{margin-inline-start:auto;display:flex;gap:22px}header [aria-pressed=true]{color:var(--ink)}
 main{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 7vw;padding:clamp(40px,6vw,84px) var(--pad) 90px;align-items:start}
 .head{grid-column:1/-1;display:grid;gap:14px;margin-bottom:clamp(30px,4vw,56px)}
 h1{font:300 clamp(28px,3.6vw,54px)/1.2 var(--thin);font-stretch:151%;text-wrap:balance}.head p{color:var(--dim);max-width:34em}
-form{display:grid;gap:44px}legend{font:300 13px/1.6 var(--mono);color:var(--dim);margin-bottom:8px}legend::before{content:"> ";color:var(--spot)}
+form{display:grid;gap:44px}legend{font:400 15px/1.6 var(--mono);color:var(--dim);margin-bottom:8px}legend::before{content:"> ";color:var(--spot)}
 label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 16px;align-items:start;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer}
 label small{display:block;font-size:14px;line-height:1.5;color:var(--dim)}
-label .p{font:300 14px/1.95 var(--mono);color:#d3cec8;white-space:nowrap;text-align:end}.p small{font:300 12px/1.5 var(--mono)}
+label .p{font:400 16px/1.95 var(--mono);color:#d3cec8;white-space:nowrap;text-align:end}.p small{font:400 14px/1.5 var(--mono)}
 input{appearance:none;width:14px;height:14px;margin:7px 0 0 3px;border:1px solid #7d776f;border-radius:50%;transition:.25s;cursor:pointer}
 input:checked{background:var(--spot);border-color:var(--spot);box-shadow:0 0 18px 2px #62d98a80}label:has(:checked) .p,label:hover .t{color:var(--spot)}
 label:has(:focus-visible){outline:1px solid var(--spot);outline-offset:4px}input:focus-visible{outline:0}
 aside{position:sticky;top:34px;display:grid;gap:20px}
 .sum{font:300 clamp(46px,6vw,88px)/1 var(--thin);font-stretch:120%;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sum.long{font-size:clamp(34px,3.7vw,56px)}.sum.talk{font-size:clamp(30px,3.4vw,48px);white-space:normal;line-height:1.15}
-.ok{color:var(--spot);font:300 14px/1.6 var(--mono)}
-dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;padding-top:18px;border-top:1px solid var(--line);font-size:16px}dt{color:var(--dim)}dd{text-align:end;font:300 14px/1.8 var(--mono);white-space:nowrap}
+.ok{color:var(--spot);font:400 16px/1.6 var(--mono)}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;padding-top:18px;border-top:1px solid var(--line);font-size:16px}dt{color:var(--dim)}dd{text-align:end;font:400 16px/1.8 var(--mono);white-space:nowrap}
 .how{display:grid;gap:8px;color:var(--dim);font-size:15px}
 .ways{display:flex;flex-wrap:wrap;gap:4px 26px}.ways a{padding:9px 0;white-space:nowrap}
 [hidden]{display:none!important}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);padding-bottom:140px}aside{position:static;margin-top:46px}
-#bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:#050506;border-top:1px solid var(--line);text-decoration:none}#bar b{white-space:nowrap;font:300 20px/1.2 var(--thin);font-stretch:120%}#bar span{font:300 13px/1.4 var(--mono);color:var(--spot)}}
+#bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:#050506;border-top:1px solid var(--line);text-decoration:none}#bar b{white-space:nowrap;font:300 20px/1.2 var(--thin);font-stretch:120%}#bar span{font:400 15px/1.4 var(--mono);color:var(--spot)}}
 @media(min-width:821px){#bar{display:none}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Сколько стоит сайт, приложение или дашборд", "description": "Цены на сайт, прототип и приложение. Отметь, что нужно, и сразу увидишь сумму. Всё обсуждается.", "provider": {"@type": "Person", "name": "Maria Bovtun", "jobTitle": "UX/UI designer", "url": "https://mariiabovtun.design/"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Сколько стоит сайт, приложение или дашборд", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Навести порядок в текстах", "description": "Тексты, меню, список услуг с ценами"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 100, "priceCurrency": "EUR"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "То же и новый первый экран", "description": "Чтобы за пять секунд было ясно, куда человек попал"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 200, "priceCurrency": "EUR"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Обновить сайт целиком", "description": "До пяти страниц"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 400, "priceCurrency": "EUR"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Живой прототип приложения", "description": "До пяти экранов, открывается в телефоне"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 360, "priceCurrency": "EUR"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Рабочее приложение", "description": "С записью клиентов. Точная цена после прототипа, его стоимость вычитается"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1300, "priceCurrency": "EUR"}}]}}</script></head><body>
 <header><a id="hm" href="/ru/">Maria Bovtun</a><span class="r"><button id="eur" type="button" aria-pressed="true">€</button><button id="rub" type="button" aria-pressed="false">₽</button><button id="lang" type="button">en</button><a href="/sr/price/" lang="sr-Latn" aria-label="Na srpskom" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">sr</a></span></header>
