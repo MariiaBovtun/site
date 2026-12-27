@@ -48,7 +48,7 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 @keyframes strike{to{opacity:var(--ink-,1)}}@keyframes blink{0%{opacity:1}50%{opacity:0}}
 @keyframes come{to{opacity:1;filter:none}}@keyframes goes{from{opacity:1;filter:none}to{opacity:0;filter:blur(12px)}}
 #con{transition:transform 1.1s .3s var(--soft)}.opening:not(.leaving) #con{transform:translateY(-101%)}
-#offer{position:absolute;left:var(--pad);bottom:clamp(34px,7vh,76px);display:grid;justify-items:start;gap:2px;pointer-events:auto;transition:opacity .4s}#offer p{font:300 13px/1.6 var(--mono);color:#c9c4bd;margin-bottom:8px}#offer p::before{content:"> ";color:var(--spot)}#offer button{min-height:44px;font:300 clamp(30px,3.6vw,56px)/1.25 var(--thin);font-stretch:151%;text-shadow:0 0 24px #0a0a0ab0;transition:color .2s}#offer a{display:flex;align-items:center;min-height:44px;margin-top:8px;font-size:17px}#offer button:hover{color:var(--spot)}.awake #offer,.opening #offer{opacity:0;pointer-events:none}
+#offer{position:absolute;left:var(--pad);bottom:clamp(34px,7vh,76px);pointer-events:auto;transition:opacity .4s}#what{display:flex;align-items:center;min-height:48px;font:300 clamp(15px,1.15vw,18px)/1.4 var(--mono);color:var(--ink);text-shadow:0 0 18px #0a0a0a;transition:color .2s}#what::before{content:">";color:var(--spot);margin-inline-end:.7em;transition:rotate .35s}#what[aria-expanded=true]::before{rotate:90deg}#menu{height:196px;overflow:hidden}#menu>div{display:grid;justify-items:start;visibility:hidden;padding-inline-start:1.5em}#menu.on>div{visibility:visible}#menu>div>*{display:flex;align-items:center;min-height:46px;font:300 clamp(20px,1.6vw,25px)/1.2 var(--thin);font-stretch:151%;text-shadow:0 0 18px #0a0a0a;--i:0;opacity:0;translate:0 -10px;transition:opacity .3s,translate .35s,color .2s}#menu.on>div>*{opacity:1;translate:0 0;transition-delay:calc(var(--i)*55ms),calc(var(--i)*55ms),0s}#menu>div>:nth-child(2){--i:1}#menu>div>:nth-child(3){--i:2}#menu>div>:nth-child(4){--i:3}#menu #cost{font-size:16px;font-stretch:normal;font-family:inherit}#what:hover,#menu button:hover{color:var(--spot)}.awake #offer,.opening #offer{opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){#menu>div>*,#what::before{transition:none}}
 #shout{position:absolute;inset:0;overflow:hidden;color:#0a0a0a;visibility:hidden}
 #shout span{position:absolute;left:0;top:0;white-space:nowrap;font:300 100px/1 var(--mono);transform-origin:0 0}
 .awake #shout{visibility:visible}
@@ -120,7 +120,7 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 #log{grid-column:1/-1;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#log.hot{color:var(--hot)}#log{color:var(--ink)}
 #ask{display:flex;align-items:center;gap:12px;min-height:44px;text-align:start;color:#c9c4bd}#ask::before{content:">";color:var(--spot)}#ask:hover{color:var(--ink)}
 
-#hints{display:flex;gap:4px 26px;color:#8f8a84}#hints button{min-height:44px;min-width:32px}#hints button:hover,#hints [aria-current]{color:var(--ink)}#hints #lang{color:#77726c}#hints #lang:hover,#hints #sr:hover{color:var(--ink)}#hints #sr{color:#77726c;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:32px}
+#hints{display:flex;gap:4px 26px;color:#8f8a84}#hints button{min-height:44px;min-width:32px}#hints button:hover,#hints [aria-current]{color:var(--ink)}#hints #lang{color:#77726c}#hints #lang:hover,#hints #sr:hover{color:var(--ink)}#hints #lang,#hints #sr{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:32px}#hints #sr{color:#77726c;margin-inline-start:-12px}
 
 @media(min-width:821px) and (pointer:coarse){html:has(body[data-room=cases]){scroll-snap-type:y mandatory}.shot{scroll-snap-align:start;scroll-margin-top:var(--dock)}}
 @media(max-width:820px){
@@ -148,7 +148,7 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
 <div id="hints"></div></div>
 <canvas id="lava" aria-hidden="true"></canvas>
 <main><h1 class="sr">Мария Бовтун, UX/UI-дизайнер</h1>
-<section class="room" id="sleep" tabindex="-1" aria-label="Start"><div id="shout" aria-hidden="true"></div><div id="offer"><p data-ru="Что можно заказать" data-en="What you can order">Что можно заказать</p><button type="button" data-c="Godfeather" data-ru="сайт" data-en="website">сайт</button><button type="button" data-c="Mastre" data-ru="приложение" data-en="app">приложение</button><button type="button" data-c="Alasia" data-ru="дашборд" data-en="dashboard">дашборд</button><a href="/ru/price/" id="cost" data-ru="сколько это стоит" data-en="how much is it">сколько это стоит</a></div></section>
+<section class="room" id="sleep" tabindex="-1" aria-label="Start"><div id="shout" aria-hidden="true"></div><div id="offer"><button type="button" id="what" aria-expanded="false" aria-controls="menu" data-ru="Что можно заказать" data-en="What you can order">Что можно заказать</button><div id="menu"><div><button type="button" data-c="Godfeather" data-ru="сайт" data-en="website">сайт</button><button type="button" data-c="Mastre" data-ru="приложение" data-en="app">приложение</button><button type="button" data-c="Alasia" data-ru="дашборд" data-en="dashboard">дашборд</button><a href="/ru/price/" id="cost" data-ru="сколько это стоит" data-en="how much is it">сколько это стоит</a></div></div></div></section>
 <section class="room" id="cases" aria-label="Cases"><div id="reel"></div></section>
 <section class="room" id="me"><div class="words"><h2 tabindex="-1" data-ru="Привет, {я} Мария" data-en="Hi, {I}&#x27;m Maria">Привет, я Мария</h2>
 <div class="tale"><p data-ru="Окончила Герцена в Петербурге, состою в Союзе художников." data-en="I graduated from Herzen University in St Petersburg and belong to the Artists&#x27; Union.">Окончила Герцена в Петербурге, состою в Союзе художников</p>
@@ -229,7 +229,7 @@ function go(to,i=open){if((to===room&&!(to==='cases'&&i!==open)))return;clearTim
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='sleep'||rooms[h])go(h)});
 const openCase=i=>go('cases',i);
 function hints(){const L=el('button','',ru?'en':'ru');L.id='lang';L.type='button';L.lang=ru?'en':'ru';L.setAttribute('aria-label',ru?'English version':'Русская версия');L.onclick=()=>{ru=!ru;history.replaceState(null,'',(ru?'/ru/':'/')+location.hash);try{localStorage.lang=ru?'ru':'en'}catch{}lang();$('#lang').focus()};
- const S=el('a','','sr');S.id='sr';S.href='/sr/';S.lang='sr-Latn';S.setAttribute('aria-label','Srpska stranica');
+ const S=el('a','','sr');S.id='sr';S.lang='sr-Latn';S.href='/sr/';S.onclick=()=>{S.href='/sr/'+location.hash};S.setAttribute('aria-label','Na srpskom');
  $('#hints').replaceChildren(...Object.keys(rooms).map(k=>{const b=el('button','',t(rooms[k]));b.type='button';if(k===room)b.setAttribute('aria-current','page');b.onclick=()=>go(k===room?'sleep':k);return b}),L,S)}
 
 
@@ -352,8 +352,9 @@ if(back){const g=back.g,c=$('#lava');let tx=.1,ty=-.2,vx=0,vy=0,vt=0,pace=0,prev
  new ResizeObserver(()=>{back.size();if(still)Object.assign(back,aim());back.draw()}).observe(c);
  if(still)new MutationObserver(()=>{Object.assign(back,aim());back.draw()}).observe(document.body,{attributes:true});else requestAnimationFrame(tick);
 }
+const what=$('#what'),fold=o=>{what.setAttribute('aria-expanded',o);$('#menu').classList.toggle('on',o)};what.onclick=()=>fold(what.getAttribute('aria-expanded')!=='true');$('#offer').onkeydown=e=>{if(e.key==='Escape'){fold(false);what.focus()}};
 document.querySelectorAll('#cost,.cost').forEach(a=>a.onclick=()=>{a.href=(ru?'/ru':'')+'/price/'});
-document.querySelectorAll('#offer button').forEach(b=>b.onclick=()=>openCase(cases.findIndex(c=>c.n===b.dataset.c)));
+document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>openCase(cases.findIndex(c=>c.n===b.dataset.c)));
 $('#lava').onclick=e=>{if(awake||room!=='sleep')return;if(e.pointerType==='mouse')openCase(dream[now].i);else wake()};
 
 $('#face').onclick=()=>$('.who').click();
