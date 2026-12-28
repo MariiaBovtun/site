@@ -141,6 +141,7 @@ main,#idx{transition:opacity .28s}.away main,.away>#idx{opacity:0}
  #face{--d:88px;left:calc(100% - 66px);top:68px}#me{align-content:start}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:820px){#hints{gap:4px 10px!important}#hints button,#hints a{min-width:26px!important}}
 /* one font: Jura, three sizes. Mono only in the console line */
 .room,.room button,.room input{font-family:var(--text)}.room{--mono:var(--text)}.room .story{--mono:"Martian Mono",ui-monospace,monospace}
 #you h2{font:400 clamp(26px,2.3vw,36px)/1.25 var(--text)}#you .words p,#you #url,#you .ways a,#you .go{font:400 18px/1.5 var(--text)}
@@ -230,8 +231,9 @@ function go(to,i=open){if((to===room&&!(to==='cases'&&i!==open)))return;clearTim
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='sleep'||rooms[h])go(h)});
 const openCase=i=>go('cases',i);
 function hints(){const L=el('button','',ru?'en':'ru');L.id='lang';L.type='button';L.lang=ru?'en':'ru';L.setAttribute('aria-label',ru?'English version':'Русская версия');L.onclick=()=>{ru=!ru;history.replaceState(null,'',(ru?'/ru/':'/')+location.hash);try{localStorage.lang=ru?'ru':'en'}catch{}lang();$('#lang').focus()};
+ const H=el('button','',t(["home","главная"]));H.id='home';H.type='button';if(room==='sleep')H.setAttribute('aria-current','page');H.onclick=()=>go('sleep');
  const S=el('a','','sr');S.id='sr';S.lang='sr-Latn';S.href='/sr/';S.onclick=()=>{S.href='/sr/'+location.hash};S.setAttribute('aria-label','Na srpskom');
- $('#hints').replaceChildren(...Object.keys(rooms).map(k=>{const b=el('button','',t(rooms[k]));b.type='button';if(k===room)b.setAttribute('aria-current','page');b.onclick=()=>go(k===room?'sleep':k);return b}),L,S)}
+ $('#hints').replaceChildren(H,...Object.keys(rooms).map(k=>{const b=el('button','',t(rooms[k]));b.type='button';if(k===room)b.setAttribute('aria-current','page');b.onclick=()=>go(k===room?'sleep':k);return b}),L,S)}
 
 
 // cases: the words stay in place, the pictures share one stage, and the scroll drives the change
